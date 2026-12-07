@@ -1,0 +1,99 @@
+import { Offcanvas, Stack, Button } from "react-bootstrap";
+import { useShoppingCart } from "../context/ShoppingContext";
+import { formatCurrency } from "../utilities/formatCurrency";
+import storeItems from "../data/items.json";
+
+type BookItem = {
+    id: number;
+    name: string;
+    author?: string;
+    price: number;
+    imgUrl: string;
+};
+
+type ShoppingCartProps = {
+    isOpen: boolean;
+};
+
+export function ShoppingCart({ isOpen }: ShoppingCartProps) {
+    const { closeCart, cartItems, removeFromCart } = useShoppingCart();
+
+    const total = cartItems.reduce((sum, cartItem) => {
+        const item = (storeItems as BookItem[]).find((i) => i.id === cartItem.id);
+        return sum + (item?.price || 0) * cartItem.quantity;
+    }, 0);
+
+    return (
+        <Offcanvas show={isOpen} onHide={closeCart} placement="end">
+            <Offcanvas.Header closeButton>
+                <Offcanvas.Title>Cart</Offcanvas.Title>
+            </Offcanvas.Header>
+            <Offcanvas.Body>
+                <Stack gap={3}>
+                    {cartItems.length === 0 ? (
+                        <div className="text-muted">Cart is empty.</div>
+                    ) : (
+                        cartItems.map((cartItem) => {
+                            const item = (storeItems as BookItem[]).find(
+                                (i) => i.id === cartItem.id
+                            );
+                            if (!item) return null;
+
+                            return (
+                                <div
+                                    key={cartItem.id}
+                                    className="d-flex align-items-center justify-content-between gap-2 border-bottom pb-2"
+                                >
+                                    <div className="d-flex align-items-center gap-2">
+                                        <img
+                                            src={item.imgUrl}
+                                            alt={item.name}
+                                            style={{
+                                                width: "60px",
+                                                height: "75px",
+                                                objectFit: "cover",
+                                                borderRadius: "4px",
+                                            }}
+                                        />
+                                        <div>
+                                            <div className="fw-semibold small">
+                                                {item.name}{" "}
+                                                {cartItem.quantity > 1 && (
+                                                    <span className="text-muted">
+                                                        x{cartItem.quantity}
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <div className="text-muted small">
+                                                {formatCurrency(item.price)}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="text-end">
+                                        <div className="small fw-semibold mb-1">
+                                            {formatCurrency(item.price * cartItem.quantity)}
+                                        </div>
+                                        <Button
+                                            variant="outline-danger"
+                                            size="sm"
+                                            onClick={() => removeFromCart(cartItem.id)}
+                                        >
+                                            &times;
+                                        </Button>
+                                    </div>
+                                </div>
+                            );
+                        })
+                    )}
+
+                    {cartItems.length > 0 && (
+                        <div className="fw-bold fs-5 text-end mt-2">
+                            Total: {formatCurrency(total)}
+                        </div>
+                    )}
+                </Stack>
+            </Offcanvas.Body>
+        </Offcanvas>
+    );
+}

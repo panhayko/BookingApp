@@ -1,0 +1,212 @@
+[
+    {
+        "id": 1,
+        "name": "၀တ်လည်းတော်ရွှေပုဆိုး တန်းထိုးလို့ကြိုမယ် ",
+        "author": "ခင်ခင်ထူး",
+        "price": 30000,
+        "imgUrl": "/imgs/img1.jpg"
+    },
+    {
+        "id": 2,
+        "name": "ပန်းကြာ၀တ်မှုန်",
+        "author": "ခင်ခင်ထူး",
+        "price": 32000,
+        "imgUrl": "/imgs/img2.jpg"
+    },
+    {
+        "id": 3,
+        "name": "၀တ္ထုတော် (၅)ပုဒ်",
+        "author": "ခင်ခင်ထူး",
+        "price": 27000,
+        "imgUrl": "/imgs/img3.jpg"
+    },
+    {
+        "id": 4,
+        "name": "မအိမ်ကံ",
+        "author": "ခင်ခင်ထူး",
+        "price": 35000,
+        "imgUrl": "/imgs/img4.jpg"
+    },
+    {
+        "id": 5,
+        "name": "ပန်းစည်းကြိုး",
+        "author": "ခင်ခင်ထူး",
+        "price": 30000,
+        "imgUrl": "/imgs/img5.jpg"
+    },
+    {
+        "id": 6,
+        "name": "မိန်းမတစ်ယောက်ရဲ့ ဖွင့်ဟ၀န်ခံချက်",
+        "author": "ဂျူး",
+        "price": 27000,
+        "imgUrl": "/imgs/img6.jpg"
+    },
+    {
+        "id": 7,
+        "name": "အမှတ်တရ",
+        "author": "ဂျူး",
+        "price": 32000,
+        "imgUrl": "/imgs/img7.jpg"
+    },
+    {
+        "id": 8,
+        "name": "ကျွန်မ၏ သစ်ပင်",
+        "author": "ဂျူး",
+        "price": 28000,
+        "imgUrl": "/imgs/img8.jpg"
+    },
+    {
+        "id": 9,
+        "name": "ပင်လယ်နှင့် တူသော",
+        "author": "ဂျူး",
+        "price": 30000,
+        "imgUrl": "/imgs/img9.jpg"
+    },
+    {
+        "id": 10,
+        "name": "ကြယ်စင်တံတား ကမ်းပါးနှင်းဖြူ",
+        "author": "ဂျူး",
+        "price": 35000,
+        "imgUrl": "/imgs/img10.jpg"
+    },
+    {
+        "id": 11,
+        "name": "ကံ့ကော်နီ",
+        "author": "မင်းလူ",
+        "price": 31000,
+        "imgUrl": "/imgs/img11.jpg"
+    },
+    {
+        "id": 12,
+        "name": "ပန်းကျောင်း",
+        "author": "မင်းလူ",
+        "price": 32000,
+        "imgUrl": "/imgs/img12.jpg"
+    },
+    {
+        "id": 13,
+        "name": "ငှက်ကလေး",
+        "author": "မင်းလူ",
+        "price": 25000,
+        "imgUrl": "/imgs/img13.jpg"
+    },
+    {
+        "id": 14,
+        "name": "ရေတမာ",
+        "author": "မင်းလူ",
+        "price": 25000,
+        "imgUrl": "/imgs/img14.jpg"
+    },
+    {
+        "id": 15,
+        "name": "အချစ်သည် သက်တော်ရာကျော် ရှည်ပါစေ သတည်း",
+        "author": "မင်းလူ",
+        "price": 32000,
+        "imgUrl": "/imgs/img15.jpg"
+    },
+    {
+        "id": 16,
+        "name": "ပျောက်သောလမ်းမှာ စမ်းတဝါး",
+        "author": "မိုးမိုး (အင်းလျား)",
+        "price": 29500,
+        "imgUrl": "/imgs/img16.jpg"
+    },
+    {
+        "id": 17,
+        "name": "ညီမလေးက အချစ်ကို ကိုးကွယ်သတဲ့လား",
+        "author": "မိုးမိုး (အင်းလျား)",
+        "price": 30000,
+        "imgUrl": "/imgs/img17.jpg"
+    },
+    {
+        "id": 18,
+        "name": "မှတစ်ပါး အခြားမရှိပြီ",
+        "author": "မိုးမိုး (အင်းလျား)",
+        "price": 35000,
+        "imgUrl": "/imgs/img18.jpg"
+    },
+    {
+        "id": 19,
+        "name": "ကြွေမလိုနဲ့ ဝေ ဝေမလိုနဲ့ ကြွေ",
+        "author": "မိုးမိုး (အင်းလျား)",
+        "price": 39500,
+        "imgUrl": "/imgs/img19.jpg"
+    },
+    {
+        "id": 20,
+        "name": "မိုးမိုး (အင်းလျား) ဝတ္ထုတိုများ",
+        "author": "မိုးမိုး (အင်းလျား)",
+        "price": 34000,
+        "imgUrl": "/imgs/img20.jpg"
+    },
+    {
+        "id": 21,
+        "name": "ဓားတောင်ကိုကျော်၍ မီးပင်လယ်ကို ဖြတ်မည်",
+        "author": "မြသန်းတင့်",
+        "price": 32000,
+        "imgUrl": "/imgs/img21.jpg"
+    },
+    {
+        "id": 22,
+        "name": "လေရူးသုန်သုန်",
+        "author": "မြသန်းတင့်",
+        "price": 24000,
+        "imgUrl": "/imgs/img22.jpg"
+    },
+    {
+        "id": 23,
+        "name": "စစ်နှင့်ငြိမ်းချမ်းရေး",
+        "author": "မြသန်းတင့်",
+        "price": 17800,
+        "imgUrl": "/imgs/img23.jpg"
+    },
+    {
+        "id": 24,
+        "name": "မမ",
+        "author": "မြသန်းတင့်",
+        "price": 28000,
+        "imgUrl": "/imgs/img24.jpg"
+    },
+    {
+        "id": 25,
+        "name": "လေလွင့်သူ",
+        "author": "မြသန်းတင့်",
+        "price": 32000,
+        "imgUrl": "/imgs/img25.jpg"
+    },
+    {
+        "id": 26,
+        "name": "မုန်း၍မဟူ",
+        "author": "ဂျာနယ်ကျော် မမလေး ",
+        "price": 31000,
+        "imgUrl": "/imgs/img26.jpg"
+    },
+    {
+        "id": 27,
+        "name": "တွေးတစိမ့်စိမ့်",
+        "author": "ဂျာနယ်ကျော် မမလေး ",
+        "price": 24000,
+        "imgUrl": "/imgs/img27.jpg"
+    },
+    {
+        "id": 28,
+        "name": "သူလိုလူ ",
+        "author": "ဂျာနယ်ကျော် မမလေး ",
+        "price": 20000,
+        "imgUrl": "/imgs/img28.jpg"
+    },
+    {
+        "id": 29,
+        "name": "သွေး",
+        "author": "ဂျာနယ်ကျော် မမလေး ",
+        "price": 25000,
+        "imgUrl": "/imgs/img29.jpg"
+    },
+    {
+        "id": 30,
+        "name": "ရင်နင့်အောင်မွှေး",
+        "author": "ဂျာနယ်ကျော် မမလေး ",
+        "price": 25000,
+        "imgUrl": "/imgs/img30.jpg"
+    }
+]
