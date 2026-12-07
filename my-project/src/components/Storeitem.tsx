@@ -24,45 +24,61 @@ export function StoreItem({ id, name, author, price, imgUrl }: StoreItemProps) {
     const goToDetail = () => navigate(`/book/${id}`);
 
     return (
-        <Card className="h-100 w-100 shadow-sm overflow-hidden">
-            <Row className="g-0 h-100 align-items-stretch">
-                <Col xs={4} sm={5}>
+        <Card
+            className="w-100 shadow-sm overflow-hidden"
+            style={{ height: "190px" }}
+        >
+            <Row className="g-0 h-100">
+                <Col xs={4} sm={5} className="h-100">
                     <div
                         className="w-100 h-100 bg-light p-2 d-flex align-items-center justify-content-center"
-                        style={{ height: "180px", cursor: "pointer" }}
+                        style={{ cursor: "pointer" }}
                         onClick={goToDetail}
                     >
-                        <Card.Img
+                        <img
                             src={imgUrl}
                             alt={name}
-                            className="w-100 h-100 rounded-0"
-                            style={{ objectFit: "contain" }}
+                            style={{
+                                maxWidth: "100%",
+                                maxHeight: "100%",
+                                objectFit: "contain",
+                            }}
                         />
                     </div>
                 </Col>
-                <Col xs={8} sm={7}>
-                    <Card.Body className="d-flex flex-column h-100 p-3">
-                        <Card.Title
-                            className="fs-6 fw-bold mb-1"
-                            style={{ cursor: "pointer" }}
-                            onClick={goToDetail}
-                        >
-                            {name}
-                        </Card.Title>
-                        {author && <div className="text-muted small mb-2">{author}</div>}
-                        <div className="fw-bold text-primary mb-3">
-                            {formatCurrency(price)}
-                        </div>
-                        <div className="mt-auto">
-                            <Button
-                                variant="success"
-                                size="sm"
-                                className="w-100"
-                                onClick={handleAddToCartAndGoDetail}
+                <Col xs={8} sm={7} className="h-100 d-flex">
+                    <Card.Body className="d-flex flex-column justify-content-between w-100 p-3">
+                        <div>
+                            <Card.Title
+                                className="fs-6 fw-bold mb-1"
+                                style={{
+                                    cursor: "pointer",
+                                    display: "-webkit-box",
+                                    WebkitLineClamp: 2,
+                                    WebkitBoxOrient: "vertical",
+                                    overflow: "hidden",
+                                    minHeight: "2.4em",
+                                }}
+                                onClick={goToDetail}
                             >
-                                + Add to Cart{quantity > 0 && ` (${quantity})`}
-                            </Button>
+                                {name}
+                            </Card.Title>
+                            <div className="text-muted small mb-1 text-truncate">
+                                {author || "\u00A0"}
+                            </div>
+                            <div className="fw-bold text-primary">
+                                {formatCurrency(price)}
+                            </div>
                         </div>
+
+                        <Button
+                            variant="success"
+                            size="sm"
+                            className="w-100"
+                            onClick={handleAddToCartAndGoDetail}
+                        >
+                            + Add to Cart{quantity > 0 && ` (${quantity})`}
+                        </Button>
                     </Card.Body>
                 </Col>
             </Row>
