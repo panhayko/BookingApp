@@ -95,6 +95,46 @@
       "status": "Confirmed",
       "createdAt": "2026-12-08T08:26:12.331Z",
       "id": "twxjIcV4Ag8"
+    },
+    {
+      "customer": {
+        "fullName": "Riri",
+        "phone": "092883002",
+        "address": "Magway"
+      },
+      "paymentMethod": "WavePay",
+      "items": [
+        {
+          "id": 1,
+          "name": "၀တ်လည်းတော်ရွှေပုဆိုး တန်းထိုးလို့ကြိုမယ် ",
+          "price": 30000,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 30000,
+      "status": "Confirmed",
+      "createdAt": "2026-12-08T08:46:27.183Z",
+      "id": "xPAS_jSGMZQ"
+    },
+    {
+      "customer": {
+        "fullName": "khant",
+        "phone": "0928392938",
+        "address": "Thiri Myaing"
+      },
+      "paymentMethod": "Cash on Delivery",
+      "items": [
+        {
+          "id": 1,
+          "name": "၀တ်လည်းတော်ရွှေပုဆိုး တန်းထိုးလို့ကြိုမယ် ",
+          "price": 30000,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 30000,
+      "status": "Confirmed",
+      "createdAt": "2026-12-08T08:57:48.239Z",
+      "id": "AdAP84q0wb0"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

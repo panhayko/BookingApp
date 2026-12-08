@@ -15,7 +15,7 @@ type BookItem = {
 
 export function Checkout() {
     const navigate = useNavigate();
-    const { cartItems } = useShoppingCart();
+    const { cartItems, clearCart } = useShoppingCart();
 
     const [fullName, setFullName] = useState("");
     const [phone, setPhone] = useState("");
@@ -81,6 +81,7 @@ export function Checkout() {
             }
 
             const savedOrder = await res.json();
+            clearCart();
             navigate("/order-confirmation", { state: { order: savedOrder } });
         } catch (error) {
             console.error("Order submit error:", error);

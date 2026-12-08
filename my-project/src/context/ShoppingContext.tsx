@@ -24,6 +24,7 @@ type ShoppingCartContext = {
     decreaseCartQuantity: (id: number) => void;
     removeFromCart: (id: number) => void;
     addToCart: (id: number, quantity: number) => void;
+    clearCart: () => void;
     hasAddedToCart: boolean;
     cartQuantity: number;
     cartItems: CartItem[];
@@ -128,6 +129,10 @@ export function ShoppingCartProvider({ children }: ShoppingCartProviderProps) {
         });
     }
 
+    function clearCart() {
+        setCartItems([]);
+    }
+
     return (
         <ShoppingCartContext.Provider
             value={{
@@ -141,6 +146,7 @@ export function ShoppingCartProvider({ children }: ShoppingCartProviderProps) {
                 closeCart,
                 cartItems,
                 cartQuantity,
+                clearCart,
             }}
         >
             {children}
