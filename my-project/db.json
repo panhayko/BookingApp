@@ -34,6 +34,67 @@
       "subject": "မိန်းမတစ်ယောက်ရဲ့ ဖွင့်ဟ၀န်ခံချက်",
       "message": "Is that shop?",
       "id": "GPkyO2822iY"
+    },
+    {
+      "name": "Yamin",
+      "email": "yamin24@gmail.com",
+      "subject": "ရေတမာ",
+      "message": "d book shi thy lr shint",
+      "id": "tbU0OIjPSvU"
+    }
+  ],
+  "orders": [
+    {
+      "customer": {
+        "fullName": "SuSu",
+        "phone": "0924802930-",
+        "address": "Mandalay"
+      },
+      "paymentMethod": "WavePay",
+      "items": [
+        {
+          "id": 1,
+          "name": "၀တ်လည်းတော်ရွှေပုဆိုး တန်းထိုးလို့ကြိုမယ် ",
+          "price": 30000,
+          "quantity": 2
+        },
+        {
+          "id": 7,
+          "name": "အမှတ်တရ",
+          "price": 32000,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 92000,
+      "status": "Confirmed",
+      "createdAt": "2026-12-08T08:24:23.926Z",
+      "id": "ZsUnYloeUWw"
+    },
+    {
+      "customer": {
+        "fullName": "Min Min",
+        "phone": "09388289020",
+        "address": "Sagaing"
+      },
+      "paymentMethod": "AYA Pay",
+      "items": [
+        {
+          "id": 2,
+          "name": "ပန်းကြာ၀တ်မှုန်",
+          "price": 32000,
+          "quantity": 1
+        },
+        {
+          "id": 7,
+          "name": "အမှတ်တရ",
+          "price": 32000,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 96000,
+      "status": "Confirmed",
+      "createdAt": "2026-12-08T08:26:12.331Z",
+      "id": "twxjIcV4Ag8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
