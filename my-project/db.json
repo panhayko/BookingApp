@@ -20,6 +20,20 @@
       "subject": "Lay Lwint Thu",
       "message": "I love that page",
       "id": "U90Kg273fyU"
+    },
+    {
+      "name": "Zaw Zaw",
+      "email": "zaw1@gmial.com",
+      "subject": "ပန်းကြာ၀တ်မှုန်",
+      "message": "I want 5 books. ",
+      "id": "kZN1lyb8NLY"
+    },
+    {
+      "name": "Chaw Su",
+      "email": "chawsu123@gmail.com",
+      "subject": "မိန်းမတစ်ယောက်ရဲ့ ဖွင့်ဟ၀န်ခံချက်",
+      "message": "Is that shop?",
+      "id": "GPkyO2822iY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
