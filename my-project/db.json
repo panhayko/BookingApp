@@ -1,0 +1,26 @@
+{
+  "posts": [
+    {
+      "name": "Pan",
+      "email": "panhayko5@gmail.com",
+      "subject": "Ma Eain Kan ",
+      "message": "I love itttt",
+      "id": "G8oLXDU3R8Y"
+    },
+    {
+      "name": "Pan",
+      "email": "panhayko5@gmail.com",
+      "subject": "Ma Eain Kan ",
+      "message": "I love itttt",
+      "id": "ruPMNa3sutk"
+    },
+    {
+      "name": "susu",
+      "email": "su1@gmail.com",
+      "subject": "Lay Lwint Thu",
+      "message": "I love that page",
+      "id": "U90Kg273fyU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

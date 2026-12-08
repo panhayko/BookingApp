@@ -17,16 +17,45 @@ export function Contact() {
     const [subject, setSubject] = useState("");
     const [message, setMessage] = useState("");
     const [submitted, setSubmitted] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
 
-    const handleSubmit = (e: FormEvent) => {
+    const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
         if (!name.trim() || !email.trim() || !message.trim()) return;
 
-        setSubmitted(true);
-        setName("");
-        setEmail("");
-        setSubject("");
-        setMessage("");
+        setSubmitting(true);
+        setSubmitted(false);
+
+        try {
+            const res = await fetch("http://localhost:3001/posts", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    subject,
+                    message,
+                }),
+            });
+
+            if (!res.ok) {
+                alert("Failed to send message");
+                return;
+            }
+
+            setSubmitted(true);
+            setName("");
+            setEmail("");
+            setSubject("");
+            setMessage("");
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Network error");
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     return (
@@ -113,8 +142,12 @@ export function Contact() {
                                     </Col>
 
                                     <Col xs={12} className="d-flex flex-wrap gap-2 pt-2">
-                                        <Button type="submit" variant="success">
-                                            Send Message
+                                        <Button
+                                            type="submit"
+                                            variant="success"
+                                            disabled={submitting}
+                                        >
+                                            {submitting ? "Sending..." : "Send Message"}
                                         </Button>
                                         <Button
                                             as={Link as any}
