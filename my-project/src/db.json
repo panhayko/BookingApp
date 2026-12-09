@@ -1,0 +1,26 @@
+{
+  "posts": [],
+  "orders": [
+    {
+      "customer": {
+        "fullName": "Pan Hay Ko",
+        "phone": "092738293",
+        "address": "Yangon"
+      },
+      "paymentMethod": "Cash on Delivery",
+      "items": [
+        {
+          "id": 1,
+          "name": "Book #1",
+          "price": 0,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 0,
+      "status": "Confirmed",
+      "createdAt": "2026-12-09T09:13:09.662Z",
+      "id": "mFdv_UliUWg"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

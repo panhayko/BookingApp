@@ -1,24 +1,16 @@
-
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Badge, Button, Card, Col, Nav, Row } from "react-bootstrap";
-import storeItems from "../data/items.json";
 import { formatCurrency } from "../utilities/formatCurrency";
 import { useShoppingCart } from "../context/ShoppingContext";
-
-type BookItem = {
-    id: number;
-    name: string;
-    author?: string;
-    price: number;
-    imgUrl: string;
-};
+import { useBooks } from "../context/BookContext";
 
 export function BookDetail() {
     const { id } = useParams<{ id: string }>();
     const bookId = Number(id);
 
-    const book = (storeItems as BookItem[]).find((item) => item.id === bookId);
+    const { books, loading } = useBooks();
+    const book = books.find((item) => item.id === bookId);
 
     const { addToCart } = useShoppingCart();
 
@@ -29,6 +21,10 @@ export function BookDetail() {
         setSelectedQty(1);
         window.scrollTo({ top: 0, behavior: "smooth" });
     }, [bookId]);
+
+    if (loading) {
+        return <div className="py-5 text-center">Loading book details...</div>;
+    }
 
     if (!book) {
         return (
@@ -43,13 +39,14 @@ export function BookDetail() {
 
     const currentAuthor = book.author?.trim().toLowerCase();
 
-    const relatedBooks = (storeItems as BookItem[])
+    const relatedBooks = books
         .filter(
             (item) =>
                 item.id !== book.id &&
                 item.author?.trim().toLowerCase() !== currentAuthor
         )
         .slice(0, 3);
+
     const handleAddToCart = () => {
         if (!book) return;
         addToCart(book.id, selectedQty);
@@ -192,26 +189,18 @@ export function BookDetail() {
                                 <Link
                                     key={rel.id}
                                     to={`/book/${rel.id}`}
-                                    className="d-flex align-items-center gap-3 text-decoration-none text-dark border rounded p-2"
+                                    className="text-decoration-none text-dark d-flex align-items-center gap-3"
                                 >
                                     <img
                                         src={rel.imgUrl}
                                         alt={rel.name}
-                                        style={{
-                                            width: "56px",
-                                            height: "72px",
-                                            objectFit: "cover",
-                                            borderRadius: "4px",
-                                        }}
+                                        style={{ width: "60px", height: "80px", objectFit: "cover" }}
+                                        className="rounded"
                                     />
-                                    <div className="flex-grow-1">
+                                    <div>
                                         <div className="fw-semibold small">{rel.name}</div>
-                                        {rel.author && (
-                                            <div className="text-muted" style={{ fontSize: "0.78rem" }}>
-                                                {rel.author}
-                                            </div>
-                                        )}
-                                        <div className="text-primary fw-bold small mt-1">
+                                        <div className="text-muted small">{rel.author}</div>
+                                        <div className="text-primary fw-bold small">
                                             {formatCurrency(rel.price)}
                                         </div>
                                     </div>

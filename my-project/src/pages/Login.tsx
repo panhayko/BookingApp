@@ -4,11 +4,44 @@ import { useNavigate } from "react-router-dom";
 export function Login() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
     const navigate = useNavigate();
 
-    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        navigate("/");
+        setError("");
+        setLoading(true);
+
+        try {
+            const baseUrl = "https://dummyjson.com";
+            const endpoint = "/auth/login";
+
+            const response = await fetch(baseUrl + endpoint, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    username: username.trim(),
+                    password: password,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "wrong");
+            }
+
+
+            localStorage.setItem("user", JSON.stringify(data));
+            navigate("/");
+        } catch (err) {
+            setError((err as Error).message);
+        } finally {
+            setLoading(false);
+        }
     }
 
     return (
@@ -23,6 +56,12 @@ export function Login() {
                 >
                     <h4 className="text-center mb-4">Login</h4>
 
+                    {error && (
+                        <div className="alert alert-danger py-2 small" role="alert">
+                            {error}
+                        </div>
+                    )}
+
                     <div className="mb-3">
                         <label htmlFor="login-username" className="form-label">
                             Username
@@ -34,6 +73,7 @@ export function Login() {
                             placeholder="Enter username"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
+                            disabled={loading}
                             required
                         />
                     </div>
@@ -49,13 +89,20 @@ export function Login() {
                             placeholder="Enter password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
+                            disabled={loading}
                             required
                         />
                     </div>
 
-                    <button type="submit" className="btn btn-primary w-100">
-                        Sign in
+                    <button
+                        type="submit"
+                        className="btn btn-primary w-100"
+                        disabled={loading}
+                    >
+                        {loading ? "Signing in..." : "Sign in"}
                     </button>
+
+
                 </form>
             </div>
         </div>

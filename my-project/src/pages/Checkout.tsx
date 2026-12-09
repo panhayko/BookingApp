@@ -3,19 +3,12 @@ import { useNavigate } from "react-router-dom";
 import { Alert, Button, Card, Col, Container, Form, ListGroup, Row } from "react-bootstrap";
 import { useShoppingCart } from "../context/ShoppingContext";
 import { formatCurrency } from "../utilities/formatCurrency";
-import storeItems from "../data/items.json";
-
-type BookItem = {
-    id: number;
-    name: string;
-    author?: string;
-    price: number;
-    imgUrl: string;
-};
+import { useBooks } from "../context/BookContext";
 
 export function Checkout() {
     const navigate = useNavigate();
     const { cartItems, clearCart } = useShoppingCart();
+    const { books } = useBooks();
 
     const [fullName, setFullName] = useState("");
     const [phone, setPhone] = useState("");
@@ -25,7 +18,7 @@ export function Checkout() {
     const [errorMsg, setErrorMsg] = useState("");
 
     const detailedCartItems = cartItems.map((cartItem) => {
-        const item = (storeItems as BookItem[]).find((i) => i.id === cartItem.id);
+        const item = books.find((i) => String(i.id) === String(cartItem.id));
         return {
             id: cartItem.id,
             name: item?.name ?? `Book #${cartItem.id}`,
@@ -185,10 +178,9 @@ export function Checkout() {
                                     <Button
                                         type="submit"
                                         variant="success"
-                                        className="px-4 fw-semibold"
                                         disabled={submitting}
                                     >
-                                        {submitting ? "Placing Order..." : "Confirm & Place Order"}
+                                        {submitting ? "Placing Order..." : "Place Order"}
                                     </Button>
                                 </div>
                             </Form>
@@ -203,23 +195,24 @@ export function Checkout() {
                             <ListGroup variant="flush" className="mb-3">
                                 {detailedCartItems.map((item) => (
                                     <ListGroup.Item
-                                        key={item.id}
+                                        key={String(item.id)}
                                         className="d-flex justify-content-between align-items-center px-0"
                                     >
                                         <div>
                                             <div className="fw-semibold small">{item.name}</div>
-                                            <small className="text-muted">Qty: {item.quantity}</small>
+                                            <div className="text-muted small">
+                                                {formatCurrency(item.price)} x {item.quantity}
+                                            </div>
                                         </div>
-                                        <span className="small fw-semibold">
+                                        <span className="fw-semibold small">
                                             {formatCurrency(item.price * item.quantity)}
                                         </span>
                                     </ListGroup.Item>
                                 ))}
                             </ListGroup>
-
-                            <div className="d-flex justify-content-between border-top pt-3 fw-bold">
+                            <div className="d-flex justify-content-between fw-bold border-top pt-3">
                                 <span>Total</span>
-                                <span className="text-primary">{formatCurrency(totalAmount)}</span>
+                                <span>{formatCurrency(totalAmount)}</span>
                             </div>
                         </Card.Body>
                     </Card>

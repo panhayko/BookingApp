@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Offcanvas, Stack, Button } from "react-bootstrap";
 import { useShoppingCart } from "../context/ShoppingContext";
 import { formatCurrency } from "../utilities/formatCurrency";
-import storeItems from "../data/items.json";
+import { useBooks } from "../context/BookContext";
 import { ConfirmOrderModal } from "./ConfirmOrderModal";
 
-type BookItem = {
-    id: number;
+export type BookItem = {
+    id: string | number;
     name: string;
     author?: string;
     price: number;
@@ -19,10 +19,15 @@ type ShoppingCartProps = {
 
 export function ShoppingCart({ isOpen }: ShoppingCartProps) {
     const { closeCart, cartItems, removeFromCart } = useShoppingCart();
+    const { books } = useBooks();
     const [showConfirmModal, setShowConfirmModal] = useState(false);
 
+    const findBookItem = (id: string | number) => {
+        return books.find((i) => String(i.id) === String(id));
+    };
+
     const total = cartItems.reduce((sum, cartItem) => {
-        const item = (storeItems as BookItem[]).find((i) => i.id === cartItem.id);
+        const item = findBookItem(cartItem.id);
         return sum + (item?.price || 0) * cartItem.quantity;
     }, 0);
 
@@ -44,14 +49,12 @@ export function ShoppingCart({ isOpen }: ShoppingCartProps) {
                         ) : (
                             <>
                                 {cartItems.map((cartItem) => {
-                                    const item = (storeItems as BookItem[]).find(
-                                        (i) => i.id === cartItem.id
-                                    );
+                                    const item = findBookItem(cartItem.id);
                                     if (!item) return null;
 
                                     return (
                                         <div
-                                            key={cartItem.id}
+                                            key={String(cartItem.id)}
                                             className="d-flex align-items-center justify-content-between gap-2 border-bottom pb-2"
                                         >
                                             <div className="d-flex align-items-center gap-2">

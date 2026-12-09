@@ -1,15 +1,72 @@
 import { useState, useEffect } from "react";
-import { Col, Row, Pagination, Form } from "react-bootstrap";
-import storeItems from "../data/items.json";
+import { Col, Row, Pagination, Form, Spinner, Alert } from "react-bootstrap";
 import { StoreItem } from "../components/Storeitem";
 
 const ITEMS_PER_PAGE = 6;
 
+interface OpenLibraryDoc {
+    key: string;
+    title: string;
+    author_name?: string[];
+    cover_i?: number;
+}
+
+interface BookItem {
+    id: number;
+    name: string;
+    author: string;
+    price: number;
+    imgUrl: string;
+}
+
 export function Book() {
+    const [books, setBooks] = useState<BookItem[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+
     const [searchQuery, setSearchQuery] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
 
-    const filteredItems = storeItems.filter((item) => {
+    useEffect(() => {
+        async function fetchBooks() {
+            try {
+                const baseUrl = "https://openlibrary.org";
+                const endpoint = "/search.json?q=programming&limit=24";
+                const response = await fetch(baseUrl + endpoint);
+
+                if (!response.ok) {
+                    throw new Error("No error from api");
+                }
+
+                const data = await response.json();
+
+                const coverBase = "https://covers" + ".openlibrary.org/b/id/";
+                const fallbackImg = "https://placehold.co" + "/300x400?text=No+Cover";
+
+                const formattedBooks: BookItem[] = data.docs.map(
+                    (doc: OpenLibraryDoc, index: number) => ({
+                        id: index + 1,
+                        name: doc.title,
+                        author: doc.author_name ? doc.author_name[0] : "Unknown Author",
+                        price: Number((((index % 10) + 1) * 5.99).toFixed(2)),
+                        imgUrl: doc.cover_i
+                            ? coverBase + doc.cover_i + "-M.jpg"
+                            : fallbackImg,
+                    })
+                );
+
+                setBooks(formattedBooks);
+            } catch (err) {
+                setError((err as Error).message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        fetchBooks();
+    }, []);
+
+    const filteredItems = books.filter((item) => {
         const keywords = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
         if (keywords.length === 0) return true;
 
@@ -47,7 +104,14 @@ export function Book() {
                 style={{ maxWidth: "420px" }}
             />
 
-            {paginatedItems.length === 0 ? (
+            {loading ? (
+                <div className="d-flex align-items-center gap-2 my-4">
+                    <Spinner animation="border" size="sm" />
+                    <span>Loading books...</span>
+                </div>
+            ) : error ? (
+                <Alert variant="danger">{error}</Alert>
+            ) : paginatedItems.length === 0 ? (
                 <p className="text-muted">No books found matching "{searchQuery}".</p>
             ) : (
                 <Row xs={1} md={2} lg={3} className="g-3">
@@ -59,7 +123,7 @@ export function Book() {
                 </Row>
             )}
 
-            {totalPages > 1 && (
+            {!loading && !error && totalPages > 1 && (
                 <div className="d-flex justify-content-center mt-4">
                     <Pagination>
                         <Pagination.Prev
