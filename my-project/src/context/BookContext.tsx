@@ -53,7 +53,7 @@ export function BookProvider({ children }: { children: ReactNode }) {
                         id: index + 1,
                         name: doc.title,
                         author: doc.author_name ? doc.author_name[0] : "Unknown Author",
-                        price: ((index % 10) + 1) * 6000,
+                        price: ((index % 10) + 1) * 10,
                         imgUrl: doc.cover_i
                             ? coverBase + doc.cover_i + "-M.jpg"
                             : fallbackImg,
