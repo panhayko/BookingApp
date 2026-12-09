@@ -20,6 +20,26 @@
       "status": "Confirmed",
       "createdAt": "2026-12-09T09:13:09.662Z",
       "id": "mFdv_UliUWg"
+    },
+    {
+      "customer": {
+        "fullName": "susu",
+        "phone": "092882822",
+        "address": "Mandalay"
+      },
+      "paymentMethod": "KBZPay",
+      "items": [
+        {
+          "id": 1,
+          "name": "The C Programming Language",
+          "price": 6000,
+          "quantity": 4
+        }
+      ],
+      "totalAmount": 24000,
+      "status": "Confirmed",
+      "createdAt": "2026-12-09T09:57:21.171Z",
+      "id": "FEL4T-0h1Qo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

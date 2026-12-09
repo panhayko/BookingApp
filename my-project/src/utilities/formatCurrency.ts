@@ -1,6 +1,6 @@
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "MMK",
+    currency: "USD",
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
 });
